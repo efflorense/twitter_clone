@@ -1,0 +1,11 @@
+<h2>Підписники користувача <%= @user.username %></h2>
+
+<% if @followers.any? %>
+  <% @followers.each do |follower| %>
+    <div style="padding: 10px; border-bottom: 1px solid #ccc;">
+      <%= link_to follower.username, user_path(follower) %>
+    </div>
+  <% end %>
+<% else %>
+  <p>У цього користувача ще немає підписників.</p>
+<% end %>

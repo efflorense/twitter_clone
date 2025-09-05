@@ -1,0 +1,22 @@
+<h1>Твіт</h1>
+
+<% if @tweet && @tweet.user %>
+  <p>
+    <strong>Автор:</strong>
+    <%= @tweet.user.username %>
+  </p>
+
+  <p>
+    <strong>Вміст:</strong>
+    <%= @tweet.content %>
+  </p>
+
+  <p>
+    <strong>Опубліковано:</strong>
+    <%= @tweet.created_at.strftime("%d.%m.%Y %H:%M") %>
+  </p>
+<% else %>
+  <p>Твіт не знайдено або користувач не існує.</p>
+<% end %>
+
+<%= link_to "Назад до списку твітів", tweets_path %>

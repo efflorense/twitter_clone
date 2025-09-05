@@ -1,0 +1,8 @@
+document.getElementById("follow-button").innerHTML = `
+  <form class="button_to" method="post" action="/users/<%= @user.id %>/unfollow" data-remote="true">
+    <input type="hidden" name="_method" value="delete" />
+    <input class="btn" type="submit" value="Відписатися" />
+  </form>
+`;
+
+document.getElementById("followers-count").innerText = <%= @user.followers.count %>;

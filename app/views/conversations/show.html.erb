@@ -1,0 +1,34 @@
+<h1>Чат з <%= @user.username %></h1>
+
+<div id="messages" style="border: 1px solid #ccc; padding: 10px; max-height: 400px; overflow-y: auto;">
+  <% @messages.each do |message| %>
+    <p>
+      <strong><%= message.sender == current_user ? "Я" : message.sender.username %>:</strong>
+      <%= message.content %><br>
+      <small><%= message.created_at.strftime("%d %b %Y %H:%M") %></small>
+    </p>
+    <hr>
+  <% end %>
+</div>
+
+<div id="new_message_form">
+  <% if @message && @message.errors.any? %>
+    <div style="color: red; margin-bottom: 10px;">
+      <h4>Помилка:</h4>
+      <ul>
+        <% @message.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+<%= form_with(model: [@conversation, Message.new], data: { turbo: false }) do |form| %>
+    <div>
+      <%= form.text_area :content, placeholder: "Введи повідомлення...", rows: 3, required: true %>
+    </div>
+    <div>
+      <%= form.submit "Відправити" %>
+    </div>
+  <% end %>
+</div>

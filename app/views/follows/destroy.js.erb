@@ -1,0 +1,7 @@
+document.getElementById("follow-button").innerHTML = `
+  <form class="button_to" method="post" action="/users/<%= @user.id %>/follow" data-remote="true">
+    <input type="submit" class="btn" value="Підписатися" />
+  </form>
+`;
+
+document.getElementById("followers-count").innerText = "<%= @user.followers.count %>".toString();

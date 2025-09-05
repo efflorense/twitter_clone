@@ -1,0 +1,48 @@
+<h1>Редагувати профіль</h1>
+
+<%= form_with model: @user, local: true, html: { multipart: true } do |f| %>
+  <% if @user.errors.any? %>
+    <div style="color: red;">
+      <h4>Помилки:</h4>
+      <ul>
+        <% @user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :username %><br>
+    <%= f.text_field :username %>
+  </div>
+
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email %>
+  </div>
+
+  <div>
+    <%= f.label :avatar %><br>
+    <% if @user.avatar.attached? %>
+      <%= image_tag @user.avatar.variant(resize_to_limit: [100, 100]), style: "border-radius: 50%;" %><br>
+    <% end %>
+    <%= f.file_field :avatar %>
+  </div>
+
+  <div>
+    <%= f.label :password, "Новий пароль (залиште порожнім, щоб не змінювати)" %><br>
+    <%= f.password_field :password %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation %><br>
+    <%= f.password_field :password_confirmation %>
+  </div>
+
+  <div>
+    <%= f.submit "Оновити профіль" %>
+  </div>
+<% end %>
+
+<%= link_to "Назад до профілю", user_path(@user) %>

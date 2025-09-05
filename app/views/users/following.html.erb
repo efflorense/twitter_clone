@@ -1,0 +1,11 @@
+<h2>Користувач <%= @user.username %> підписаний на:</h2>
+
+<% if @following.any? %>
+  <% @following.each do |followed| %>
+    <div style="padding: 10px; border-bottom: 1px solid #ccc;">
+      <%= link_to followed.username, user_path(followed) %>
+    </div>
+  <% end %>
+<% else %>
+  <p>Користувач ще ні на кого не підписався.</p>
+<% end %>

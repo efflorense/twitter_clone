@@ -1,0 +1,14 @@
+<h1>Мої чати</h1>
+
+<% if @conversations.any? %>
+  <ul>
+    <% @conversations.each do |conv| %>
+      <% other_user = conv.sender == current_user ? conv.receiver : conv.sender %>
+      <li>
+        <%= link_to other_user.username, conversation_path(conv) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Немає жодних чатів.</p>
+<% end %>

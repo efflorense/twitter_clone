@@ -1,0 +1,466 @@
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .header h1 {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    margin: 30px 0 20px 0;
+    text-align: center;
+  }
+
+  .error-container {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(255,107,107,0.3);
+    animation: slideIn 0.5s ease-out;
+  }
+
+  .tweet-form {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .tweet-form:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .tweet-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #e1e8ed;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: white;
+  }
+
+  .tweet-textarea:focus {
+    outline: none;
+    border-color: #ff6b9d;
+    box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+  }
+
+  .file-input-container {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    margin-right: 15px;
+  }
+
+  .file-input-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+  }
+
+  .file-input {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .submit-btn {
+    background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    float: right;
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+  }
+
+  .clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+  }
+
+  .tweet-card {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .tweet-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+
+  .tweet-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+  }
+
+  .user-info {
+    flex: 1;
+  }
+
+  .username {
+    font-weight: 700;
+    color: #ff6b9d;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+  }
+
+  .username:hover {
+    color: #e91e63;
+  }
+
+  .timestamp {
+    color: #8899a6;
+    font-size: 14px;
+    margin-top: 2px;
+  }
+
+  .tweet-content {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    font-size: 16px;
+    color: #333;
+  }
+
+  .tweet-image {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+
+  .tweet-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #e1e8ed;
+  }
+
+  .like-btn, .delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .like-btn {
+    color: #657786;
+  }
+
+  .like-btn:hover {
+    background: rgba(224,36,94,0.1);
+    color: #e0245e;
+  }
+
+  .like-btn.liked {
+    color: #e0245e;
+    background: rgba(224,36,94,0.1);
+  }
+
+  .delete-btn, .delete-link {
+    color: #8899a6;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .delete-btn:hover, .delete-link:hover {
+    background: rgba(244,33,46,0.1);
+    color: #f4212e;
+  }
+
+  .comments-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e1e8ed;
+  }
+
+  .comment {
+    background: #f7f9fc;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    position: relative;
+    transition: background 0.3s ease;
+  }
+
+  .comment:hover {
+    background: #f0f3f8;
+  }
+
+  .comment-username {
+    font-weight: 600;
+    color: #ff6b9d;
+    text-decoration: none;
+    margin-right: 8px;
+  }
+
+  .comment-content {
+    color: #333;
+    line-height: 1.5;
+  }
+
+  .comment-timestamp {
+    color: #8899a6;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+
+  .comment-delete {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #8899a6;
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.3s ease;
+  }
+
+  .comment-delete:hover {
+    color: #f4212e;
+  }
+
+  .comment-form {
+    margin-top: 15px;
+  }
+
+  .comment-textarea {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+    margin-bottom: 10px;
+  }
+
+  .comment-textarea:focus {
+    outline: none;
+    border-color: #ff6b9d;
+  }
+
+  .comment-btn {
+    background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .comment-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(255, 107, 157, 0.4);
+  }
+
+  form.inline-form {
+    display: inline;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 10px;
+    }
+    
+    .tweet-form, .tweet-card {
+      padding: 20px;
+      border-radius: 15px;
+    }
+    
+    .header h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<div class="container">
+  <h1 style="font-size: 24px; margin: 30px 0 20px 0;">💖 Головна стрічка</h1>
+
+  <% if @tweet.errors.any? %>
+    <div class="error-container">
+      <h4>Помилки:</h4>
+      <ul>
+        <% @tweet.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- новий ттвіт -->
+  <div class="tweet-form">
+    <%= form_with model: @tweet, local: true, html: { multipart: true } do |form| %>
+      <div class="form-group">
+        <%= form.text_area :content, placeholder: "Що у вас нового, #{current_user.username}? 💕", rows: 3,
+            class: "tweet-textarea" %>
+      </div>
+      <div class="form-group clearfix">
+        <label class="file-input-container">
+          📷 Додати фото
+          <%= form.file_field :image, class: "file-input" %>
+        </label>
+        <%= form.submit "✨ Твітнути", class: "submit-btn" %>
+      </div>
+    <% end %>
+  </div>
+
+  <% @tweets.each do |tweet| %>
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <% if tweet.user.avatar.attached? %>
+          <%= image_tag tweet.user.avatar.variant(resize_to_limit: [48, 48]), class: "avatar" %>
+        <% else %>
+          <div class="avatar" style="background: linear-gradient(135deg, #ff6b9d, #ff8fab); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+            <%= tweet.user.username.first.upcase %>
+          </div>
+        <% end %>
+        <div class="user-info">
+          <%= link_to tweet.user.username, user_path(tweet.user), class: "username" %>
+          <div class="timestamp"><%= time_ago_in_words(tweet.created_at) %> тому</div>
+        </div>
+      </div>
+      <div class="tweet-content"><%= tweet.content %></div>
+
+      <% if tweet.image.attached? %>
+        <div>
+          <%= image_tag tweet.image.variant(resize_to_limit: [400, 400]), class: "tweet-image" %>
+        </div>
+      <% end %>
+
+      <div class="tweet-actions">
+        <% if tweet.likes.exists?(user: current_user) %>
+          <%= button_to "💔 Скасувати лайк (#{tweet.likes.count})", tweet_like_path(tweet),
+                method: :delete,
+                form_class: "inline-form",
+                class: "like-btn liked" %>
+        <% else %>
+          <%= button_to "❤️ Лайк (#{tweet.likes.count})", tweet_like_path(tweet),
+                method: :post,
+                form_class: "inline-form",
+                class: "like-btn" %>
+        <% end %>
+        <% if tweet.user == current_user %>
+          <%= link_to 'Видалити', tweet_path(tweet), method: :delete, data: { confirm: 'Впевнені?' },
+                class: "delete-link" %>
+        <% end %>
+      </div>
+
+      <div class="comments-section">
+        <% tweet.comments.each do |comment| %>
+          <div class="comment">
+            <%= link_to comment.user.username, user_path(comment.user), class: "comment-username" %>
+            <span class="comment-content"><%= comment.content %></span>
+            <div class="comment-timestamp"><%= time_ago_in_words(comment.created_at) %> тому</div>
+            <% if comment.user == current_user %>
+              <%= link_to 'Видалити', tweet_comment_path(tweet, comment), method: :delete,
+                    data: { confirm: 'Впевнені?' },
+                    class: "comment-delete" %>
+            <% end %>
+          </div>
+        <% end %>
+
+        <!-- форма коментаря -->
+        <%= form_with model: [tweet, Comment.new], local: true, class: "comment-form" do |f| %>
+          <%= f.text_area :content, rows: 2, placeholder: "Напиши коментар... 💬",
+                class: "comment-textarea" %>
+          <%= f.submit "Коментувати", class: "comment-btn" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

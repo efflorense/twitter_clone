@@ -1,0 +1,50 @@
+<h1>Профіль користувача: <%= @user.username %></h1>
+
+<div style="display: flex; align-items: center; gap: 20px;">
+  <% if @user.avatar.attached? %>
+    <%= image_tag @user.avatar.variant(resize_to_limit: [150, 150]), alt: "#{@user.username} avatar", style: "border-radius: 50%;" %>
+  <% else %>
+    <div style="width: 150px; height: 150px; background: #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+      <span style="font-size: 64px; color: white;"><%= @user.username[0].upcase %></span>
+    </div>
+  <% end %>
+
+  <div>
+    <h2><%= @user.username %></h2>
+    <p>Email: <%= @user.email %></p>
+    <p>Твітів: <%= @tweets.count %></p>
+    <p>Підписників: <span id="followers-count"><%= @user.followers.count %></span></p>
+    <p>Підписок: <%= @user.following.count %></p>
+  </div>
+</div>
+
+<% unless current_user == @user %>
+  <% if current_user.following.include?(@user) %>
+    <%= button_to "Відписатися", unfollow_user_path(@user), method: :delete %>
+  <% else %>
+    <%= button_to "Підписатися", follow_user_path(@user), method: :post %>
+  <% end %>
+<% end %>
+
+
+
+
+<hr>
+
+<h2>Твіти користувача</h2>
+
+<% if @tweets.any? %>
+  <% @tweets.each do |tweet| %>
+    <div style="border-bottom: 1px solid #ccc; padding: 10px;">
+      <p><%= tweet.content %></p>
+      <small><%= time_ago_in_words(tweet.created_at) %> ago</small>
+    </div>
+  <% end %>
+<% else %>
+  <p>Користувач ще не має твітів.</p>
+<% end %>
+
+<p>
+  <%= link_to "Підписники (#{@user.followers.count})", followers_user_path(@user) %> |
+  <%= link_to "Підписки (#{@user.following.count})", following_user_path(@user) %>
+</p>

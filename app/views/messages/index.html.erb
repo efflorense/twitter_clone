@@ -1,0 +1,14 @@
+<h1>Повідомлення з <%= @user.username %></h1>
+
+<div>
+  <% @messages.each do |message| %>
+    <p>
+      <strong><%= message.sender == current_user ? "Я" : message.sender.username %>:</strong>
+      <%= message.content %><br>
+      <small><%= message.created_at.strftime("%d %b %Y %H:%M") %></small>
+    </p>
+    <hr>
+  <% end %>
+</div>
+
+<%= link_to "Написати нове повідомлення", new_conversation_path(receiver_id: @user.id) %>
